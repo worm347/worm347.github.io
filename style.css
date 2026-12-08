@@ -5,7 +5,7 @@ body {
 	font-family: system-ui, sans-serif;
 }
 
-/* floating panel over the canvas, top-left */
+
 #panel {
 	position: fixed;
 	top: 12px;
@@ -63,7 +63,7 @@ body {
 #panel button { cursor: pointer; margin-top: 4px; width: 100%; }
 #panel button:hover { background: #222; }
 
-/* rendered math under each field box */
+
 .tex {
 	min-height: 1.6em;
 	padding: 2px 0 6px 22px;
