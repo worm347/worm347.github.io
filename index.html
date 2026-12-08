@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>vector field</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+	<link rel="stylesheet" href="./style.css">
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+			"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+			"katex": "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.mjs",
+			"mathjs": "https://cdn.jsdelivr.net/npm/mathjs@15.3.0/+esm"
+		}
+	}
+	</script>
+</head>
+<body>
+	<details id="panel" open>
+		<summary>controls</summary>
+
+		<fieldset>
+			<legend>field</legend>
+			<label>x' <input id="fx" type="text" value="sin(y) - 0.2*x" spellcheck="false"></label>
+			<div id="fx-tex" class="tex"></div>
+			<label>y' <input id="fy" type="text" value="sin(z) - 0.2*y" spellcheck="false"></label>
+			<div id="fy-tex" class="tex"></div>
+			<label>z' <input id="fz" type="text" value="sin(x) - 0.2*z" spellcheck="false"></label>
+			<div id="fz-tex" class="tex"></div>
+			<div id="field-error" class="error"></div>
+		</fieldset>
+
+		<fieldset>
+			<legend>sim</legend>
+			<label>method
+				<select id="method">
+					<option value="euler" selected>Euler</option>
+					<option value="rk4">RK4</option>
+				</select>
+			</label>
+			<label>speed <input id="speed" type="range" min="0" max="5" step="0.05" value="1"></label>
+			<label>dt <input id="dt" type="range" min="0.001" max="0.5" step="0.001" value="0.00875"></label>
+			<label>particles <input id="npart" type="number" min="1" max="200000" step="100" value="10000"></label>
+			<button id="respawn" type="button">respawn all</button>
+		</fieldset>
+
+		<fieldset>
+			<legend>look</legend>
+			<label>size <input id="size" type="range" min="0.01" max="0.3" step="0.005" value="0.05"></label>
+			<label>alpha <input id="alpha" type="range" min="0" max="1" step="0.05" value="1"></label>
+			<label>streak <input id="streak" type="range" min="0" max="0.75" step="0.05" value="0.3"></label>
+			<label>colors
+				<select id="cmap">
+					<option value="viridis" selected>viridis</option>
+					<option value="plasma">plasma</option>
+					<option value="inferno">inferno</option>
+					<option value="magma">magma</option>
+					<option value="cividis">cividis</option>
+					<option value="cool">cool</option>
+					<option value="white">white</option>
+				</select>
+			</label>
+		</fieldset>
+	</details>
+
+	<script type="module" src="./main.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/mathjs@15.3.0/lib/browser/math.min.js"></script>
+</body>
+</html>
